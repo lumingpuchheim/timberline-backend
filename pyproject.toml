@@ -1,0 +1,9 @@
+[project]
+name = "climaeverest-python-vercel-serverless"
+version = "0.1.0"
+description = "Python Vercel Functions for ClimaEverest"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+

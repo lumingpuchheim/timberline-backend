@@ -1,40 +1,31 @@
 # Python Vercel Serverless Functions
 
-This project contains Python serverless functions deployed on Vercel.
+This project contains Python serverless functions deployed on Vercel using the Python runtime.
 
-## Functions
+## Current Function
 
-### `/api/average_roe`
-Returns the average Return on Equity (RoE) for S&P 500 companies.
+### `/api`
+Basic JSON response using `http.server.BaseHTTPRequestHandler`.
 
-**Endpoint:** `GET /api/average_roe`
+**Endpoint:** `GET /api`
 
 **Response:**
 ```json
-{
-  "average_roe": 15.23,
-  "total_companies_analyzed": 20,
-  "companies": [
-    {
-      "ticker": "AAPL",
-      "company_name": "Apple Inc.",
-      "roe": 18.45,
-      "net_income": 123456789,
-      "shareholders_equity": 678901234
-    }
-  ],
-  "message": "Average Return on Equity for 20 S&P 500 companies"
-}
+{"message": "Hello, World!"}
 ```
 
 ## Setup
 
-1. Install dependencies:
+1. Ensure Node.js 20.x or 22.x is set for the project (required by Vercel when using Python 3.12).
+
+2. Python version is declared in `pyproject.toml` via `requires-python`.
+
+3. (Optional) Install dependencies locally if added later:
 ```bash
 pip install -r requirements.txt
 ```
 
-2. Deploy to Vercel:
+4. Deploy to Vercel:
 ```bash
 vercel --prod
 ```
@@ -46,9 +37,12 @@ You can test the functions locally using Vercel CLI:
 vercel dev
 ```
 
-## Dependencies
+## Notes
 
-- `yfinance`: For fetching stock data
-- `pandas`: For data manipulation
-- `requests`: For HTTP requests
-- `numpy`: For numerical operations
+- Python runtime entrypoint supports either a `handler` subclassing `BaseHTTPRequestHandler` or an `app` that is WSGI/ASGI.
+- We configured `vercel.json` `functions.excludeFiles` to keep bundles small.
+- Python version constraint is defined in `pyproject.toml`.
+
+## Reference
+
+- Vercel Docs: Python Runtime: `https://vercel.com/docs/functions/runtimes/python`
